@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecretKeyHelper</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </symbol>
+      <symbol id="i-star-filled" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </symbol>
+      <symbol id="i-unlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
+      </symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+      </symbol>
+      <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+      </symbol>
+      <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      </symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 解锁 / 初始化主密码 -->
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <div class="gate-logo">
+        <svg class="icon"><use href="#i-shield"/></svg>
+      </div>
+      <h1 id="gate-title" class="gate-title">输入主密码</h1>
+      <p id="gate-subtitle" class="gate-subtitle">密码库已加密，请输入主密码解锁。</p>
+      <form id="gate-form" autocomplete="off">
+        <label class="field-label" for="gate-password">主密码</label>
+        <div class="input-with-btn">
+          <input id="gate-password" type="password" autocomplete="off" spellcheck="false" placeholder="请输入主密码">
+          <button type="button" id="gate-toggle" class="icon-btn" title="显示 / 隐藏密码" aria-label="显示或隐藏密码">
+            <svg class="icon"><use href="#i-eye"/></svg>
+          </button>
+        </div>
+        <div id="gate-confirm-wrap" class="hidden">
+          <label class="field-label" for="gate-confirm">确认主密码</label>
+          <input id="gate-confirm" type="password" autocomplete="off" spellcheck="false" placeholder="请再次输入主密码">
+        </div>
+        <div id="gate-strength" class="strength hidden">
+          <div class="strength-bar"><span id="gate-strength-fill"></span></div>
+          <span id="gate-strength-text" class="strength-text"></span>
+        </div>
+        <div id="gate-error" class="form-error" role="alert"></div>
+        <button id="gate-submit" type="submit" class="primary-btn block-btn">解锁</button>
+      </form>
+      <p id="gate-hint" class="gate-hint"></p>
+    </div>
+    <div class="gate-foot">本地加密存储 · AES-256-GCM · scrypt</div>
+  </div>
+
+  <!-- IDE 风格主界面 -->
+  <div id="app" class="app hidden">
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <span class="tb-logo"><svg class="icon"><use href="#i-shield"/></svg></span>
+        <span class="tb-name">SecretKeyHelper</span>
+      </div>
+      <div class="titlebar-center">
+        <span class="tb-chip"><svg class="icon"><use href="#i-unlock"/></svg>已解锁</span>
+        <span class="tb-file">vault.json</span>
+      </div>
+      <div class="titlebar-right">
+        <button id="btn-change-password" class="tb-btn" type="button">修改主密码</button>
+        <button id="btn-lock" class="tb-btn tb-btn-accent" type="button">锁定</button>
+      </div>
+    </header>
+
+    <div class="workbench">
+      <nav class="activitybar" aria-label="活动栏">
+        <button type="button" class="activity-btn active" data-activity="vault" title="密码库">
+          <svg class="icon"><use href="#i-key"/></svg>
+        </button>
+        <button type="button" class="activity-btn" data-activity="favorites" title="收藏">
+          <svg class="icon"><use href="#i-star"/></svg>
+        </button>
+        <button type="button" class="activity-btn" data-activity="generator" title="密码生成器">
+          <svg class="icon"><use href="#i-sliders"/></svg>
+        </button>
+        <div class="activity-spacer"></div>
+        <button type="button" id="activity-lock" class="activity-btn" title="锁定密码库">
+          <svg class="icon"><use href="#i-lock"/></svg>
+        </button>
+      </nav>
+
+      <aside class="sidebar">
+        <div id="sidebar-vault" class="sidebar-pane">
+          <div class="sidebar-header">
+            <span id="sidebar-title" class="sidebar-title">密码库</span>
+            <button id="btn-new-entry" class="sidebar-action" type="button" title="新建条目">
+              <svg class="icon"><use href="#i-plus"/></svg>新建
+            </button>
+          </div>
+          <div class="sidebar-search">
+            <svg class="icon search-icon"><use href="#i-search"/></svg>
+            <input id="search-input" type="search" placeholder="搜索标题 / 用户名 / 网址" spellcheck="false" autocomplete="off">
+          </div>
+          <div id="entry-list" class="entry-list"></div>
+        </div>
+
+        <div id="sidebar-generator" class="sidebar-pane hidden">
+          <div class="sidebar-header">
+            <span class="sidebar-title">生成选项</span>
+          </div>
+          <div class="gen-options">
+            <div class="gen-row">
+              <span class="gen-label">密码长度</span>
+              <span id="gen-length-val" class="gen-value mono">16</span>
+            </div>
+            <input id="gen-length" class="gen-range" type="range" min="6" max="64" value="16" step="1">
+            <label class="gen-check"><input id="gen-upper" type="checkbox" checked><span>大写字母 A-Z</span></label>
+            <label class="gen-check"><input id="gen-lower" type="checkbox" checked><span>小写字母 a-z</span></label>
+            <label class="gen-check"><input id="gen-digit" type="checkbox" checked><span>数字 0-9</span></label>
+            <label class="gen-check"><input id="gen-symbol" type="checkbox" checked><span>符号 !@#$%^&amp;*</span></label>
+            <button id="gen-generate" class="primary-btn block-btn" type="button">
+              <svg class="icon"><use href="#i-refresh"/></svg>重新生成
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="editor-area">
+        <div id="editor-vault" class="editor-pane">
+          <div id="tab-bar" class="tab-bar hidden" role="tablist"></div>
+          <div id="tab-content" class="tab-content"></div>
+        </div>
+
+        <div id="editor-generator" class="editor-pane hidden">
+          <div class="gen-result">
+            <div class="gen-result-head">
+              <span class="gen-result-title">生成的密码</span>
+              <span id="gen-strength" class="gen-strength"></span>
+            </div>
+            <div id="gen-output" class="gen-output mono"></div>
+            <div class="gen-actions">
+              <button id="gen-copy" class="primary-btn" type="button">
+                <svg class="icon"><use href="#i-copy"/></svg>复制密码
+              </button>
+              <button id="gen-regenerate" class="ghost-btn" type="button">
+                <svg class="icon"><use href="#i-refresh"/></svg>重新生成
+              </button>
+            </div>
+            <p class="gen-hint">密码由系统加密安全随机数在本机生成，不会被保存或上传。</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <div class="sb-left">
+        <span class="sb-item sb-status"><svg class="icon"><use href="#i-unlock"/></svg>已解锁</span>
+        <span class="sb-item">AES-256-GCM · scrypt</span>
+      </div>
+      <div class="sb-right">
+        <span id="sb-count" class="sb-item">0 条</span>
+        <span id="sb-autolock" class="sb-item">自动锁定 05:00</span>
+        <span id="sb-version" class="sb-item">v1.0.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 修改主密码 -->
+  <div id="modal-password" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>修改主密码</h2>
+        <button class="icon-btn modal-close" type="button" data-close="modal-password" aria-label="关闭">
+          <svg class="icon"><use href="#i-x"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc">修改后密码库会立即使用新主密码重新加密，旧主密码随即失效。</p>
+      <form id="change-password-form" autocomplete="off">
+        <label class="field-label" for="cp-old">当前主密码</label>
+        <input id="cp-old" type="password" autocomplete="off" spellcheck="false">
+        <label class="field-label" for="cp-new">新主密码</label>
+        <input id="cp-new" type="password" autocomplete="off" spellcheck="false" placeholder="至少 8 位">
+        <div id="cp-strength" class="strength">
+          <div class="strength-bar"><span id="cp-strength-fill"></span></div>
+          <span id="cp-strength-text" class="strength-text"></span>
+        </div>
+        <label class="field-label" for="cp-confirm">确认新主密码</label>
+        <input id="cp-confirm" type="password" autocomplete="off" spellcheck="false">
+        <div id="cp-error" class="form-error" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn modal-close" data-close="modal-password">取消</button>
+          <button type="submit" class="primary-btn">确认修改</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 通用确认框 -->
+  <div id="modal-confirm" class="modal hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h2 id="confirm-title">确认</h2>
+      </div>
+      <p id="confirm-text" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirm-cancel" class="ghost-btn">取消</button>
+        <button type="button" id="confirm-ok" class="danger-btn">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

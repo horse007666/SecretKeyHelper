@@ -1,0 +1,65 @@
+{
+  "name": "secret-key-helper",
+  "productName": "SecretKeyHelper",
+  "version": "1.0.0",
+  "description": "跨平台本地加密密码存储器",
+  "main": "src/main/main.js",
+  "author": "SecretKeyHelper",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/vault.test.cjs",
+    "test:ui": "node tests/ui.test.mjs",
+    "test:all": "npm test && npm run test:ui",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist": "electron-builder --mac --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.secretkeyhelper.app",
+    "productName": "SecretKeyHelper",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.png",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "identity": null
+    },
+    "dmg": {
+      "title": "SecretKeyHelper"
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SecretKeyHelper"
+    }
+  }
+}
