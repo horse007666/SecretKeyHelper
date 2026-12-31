@@ -295,7 +295,17 @@ NSIS 安装程序支持选择安装目录、创建桌面快捷方式和开始菜
 
 - 触发方式：在 GitHub 仓库的 Actions 页面手动运行 `Build Installers`（workflow_dispatch），或推送 `v*` 标签
 - 矩阵：`macos-latest` 运行 `npm run dist:mac`，`windows-latest` 运行 `npm run dist:win`
-- 产物分别上传为 Artifacts：`SecretKeyHelper-macOS`（dmg）和 `SecretKeyHelper-Windows`（exe）
+- 产物分别上传为 Artifacts：`SecretKeyHelper-macOS`（dmg、zip）和 `SecretKeyHelper-Windows`（exe）
+- 发布 Release：推送 `v*` 标签时，`release` 任务会把 dmg、zip、exe 自动上传到对应标签的 GitHub Release，任何人可直接下载（链接格式：`https://github.com/<用户名>/<仓库名>/releases/download/v1.0.0/SecretKeyHelper-1.0.0-arm64.dmg`）
+
+发布新版本示例：
+
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+如果 `release` 任务报 403 权限错误，到仓库 Settings → Actions → General → Workflow permissions 选择 “Read and write permissions” 后重新运行。
 
 ### 打包时下载超时（国内网络）
 
