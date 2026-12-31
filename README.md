@@ -271,7 +271,7 @@ npx electron-builder --mac --x64 --publish never
 - `dist/SecretKeyHelper-1.0.0-arm64-mac.zip`（压缩包）
 - `dist/mac-arm64/SecretKeyHelper.app`（未压缩的应用）
 
-说明：`package.json` 中 `mac.identity` 为 `null`，即不进行代码签名和公证；在本机打开正常，拷贝到其他 Mac 首次打开需右键选择“打开”。
+说明：`package.json` 中 `mac.identity` 为 `"-"`、`hardenedRuntime` 为 `false`，即构建时对应用做 ad-hoc 签名（签名完整有效，但未经过 Apple 开发者签名与公证）。通过浏览器下载到其他 Mac 后首次打开会提示“无法验证开发者”，右键应用图标选择“打开”即可；若仍提示“已损坏”，见[常见问题](#常见问题)。
 
 ### Windows
 
@@ -424,7 +424,16 @@ A：Windows 的 NSIS 打包工具需要在 Windows 环境运行（macOS 需额�
 
 **Q：macOS 安装包打开时提示“无法验证开发者”或“已损坏”？**
 
-A：安装包未做 Apple 开发者签名与公证（`mac.identity: null`）。右键应用 → 打开即可；如提示已损坏，可在终端执行 `xattr -dr com.apple.quarantine /Applications/SecretKeyHelper.app` 后重新打开。
+A：安装包只做了 ad-hoc 签名，未做 Apple 开发者签名与公证。
+
+- 提示“无法验证开发者”：右键应用 → 打开 → 再次点击“打开”，或在“系统设置 → 隐私与安全性”中允许打开。
+- 提示“已损坏，无法打开”（v1.0.0 及更早版本未做 ad-hoc 签名时会出现）：并非文件真的损坏，而是下载隔离属性 + 签名不完整导致。在终端执行以下命令清除隔离属性后即可正常打开：
+
+```bash
+xattr -dr com.apple.quarantine /Applications/SecretKeyHelper.app
+```
+
+v1.0.1 起构建时已自动 ad-hoc 签名，正常情况只会提示“无法验证开发者”。
 
 **Q：忘记主密码怎么办？**
 
